@@ -1,3 +1,36 @@
+@font-face {
+  font-family: "Inter:Bold";
+  src: url("https://static.figma.com/font/Inter_1") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter:Regular";
+  src: url("https://static.figma.com/font/Inter_1") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter:Semi Bold";
+  src: url("https://static.figma.com/font/Inter_1") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter:Medium";
+  src: url("https://static.figma.com/font/Inter_1") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+:root {
+  --font-display: "Inter:Medium", "Arial Narrow", sans-serif;
+}
 .page-background {
   position: fixed;
   inset: 0;
@@ -17,7 +50,7 @@
   padding: 2rem;
 }
 .navbar {
-  background-color: rgba(0, 0, 0, 0.8);
+  background: linear-gradient(to right, rgb(14, 0, 31), rgb(69, 0, 153));
   z-index: 1000;
   position: sticky !important;
   top: 0;
@@ -28,13 +61,17 @@
 }
 .nav-link {
   font-family: "Special Gothic Expanded One", sans-serif;
-  color: #fff !important;
+  color: #f5f1fa !important;
   border-top: 1px solid rgba(164, 107, 255, 0.3) !important;
   border-radius: 1px;
 }
 .nav-link:last-child {
   border-radius: 1px;
   border-bottom: 1px solid rgba(164, 107, 255, 0.3) !important;
+}
+.project-detail-button:hover,
+.project-button:hover {
+  filter: brightness(1.2);
 }
 .nav-link:hover {
   color: rgb(164, 107, 255) !important;
@@ -57,11 +94,55 @@
   transform: scale(1.3);
   transition: 1s;
 }
+.navbar-logo-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  text-decoration: none;
+}
+.logo-text {
+  font-size: 2rem;
+  text-shadow:
+    0px 0px 0 rgb(81, 45, 138),
+    0px 1px 0 rgb(76, 40, 133),
+    0px 2px 0 rgb(71, 35, 128),
+    0px 3px 0 rgb(66, 30, 123),
+    0px 4px 0 rgb(60, 24, 117),
+    0px 5px 0 rgb(55, 19, 112),
+    0px 6px 0 rgb(50, 14, 107),
+    0px 7px 0 rgb(45, 9, 102),
+    0px 8px 0 rgb(40, 4, 97),
+    0px 9px 0 rgb(35, -1, 92),
+    0px 10px 0 rgb(30, -6, 87),
+    0px 11px 0 rgb(25, -11, 82),
+    0px 12px 0 rgb(19, -17, 76),
+    0px 13px 0 rgb(14, -22, 71),
+    0px 14px 0 rgb(9, -27, 66),
+    0px 15px 0 rgb(4, -32, 61),
+    0px 16px 0 rgb(-1, -37, 56),
+    0px 17px 0 rgb(-6, -42, 51),
+    0px 18px 17px rgba(0, 0, 0, 0),
+    0px 18px 1px rgba(0, 0, 0, 0.5),
+    0px 0px 17px rgba(0, 0, 0, 0.2);
+  font-weight: 800;
+  letter-spacing: -2px;
+  color: #5f3c99;
+  line-height: 1.45;
+  filter: none;
+}
+.logo-bottom-text {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #f5f1fa !important;
+  line-height: 1.45;
+  letter-spacing: 0.15rem;
+}
 .profile-image-container {
   width: 150px;
   height: 150px;
   border-radius: 9999px;
-  border: 3px solid #a46bff;
+  border: 3px solid #ffe054;
   box-shadow: 0px 0px 20px #000;
 }
 .profile-image {
@@ -72,7 +153,7 @@
 }
 h1 {
   font-family: "Special Gothic Expanded One", sans-serif;
-  color: #fff !important;
+  color: #f5f1fa !important;
   font-size: 1.2rem;
   font-weight: 500;
   filter: drop-shadow(0px 0px 5px #000);
@@ -85,13 +166,13 @@ h4 {
   font-weight: 700;
   filter: drop-shadow(0px 0px 5px #ffe054);
   text-align: start;
+  margin: 0 !important;
 }
-h5 {
+h2 {
   font-family: "Special Gothic Expanded One", sans-serif;
-  color: #ffe054 !important;
+  color: #f5f1fa !important;
   font-size: 1.5rem !important;
   font-weight: 700;
-  filter: drop-shadow(0px 0px 5px #ffe054);
 }
 .about-section {
   padding-top: 5rem;
@@ -102,14 +183,14 @@ h5 {
 }
 p {
   font-family: "Lexend Zetta", sans-serif;
-  color: #fff;
+  color: #f5f1fa;
   font-size: 1.2rem;
   font-weight: 500;
   filter: drop-shadow(0px 0px 5px #000);
 }
 .about-paragraph {
   font-family: "Lexend Zetta", sans-serif;
-  color: #fff;
+  color: #f5f1fa;
   font-size: 1.2rem;
   text-align: start;
   font-weight: 500;
@@ -126,14 +207,14 @@ span {
 .gallery-circle {
   background-color: rgba(0, 0, 0, 0.5);
   border-radius: 999px;
-  border: 2px solid #fff;
+  border: 2px solid #f5f1fa;
   width: 10px;
   height: 10px;
 }
 .gallery-circle-selected {
   background-color: #ac78ff;
   border-radius: 999px;
-  border: 2px solid #fff;
+  border: 2px solid #f5f1fa;
   width: 10px;
   height: 10px;
 }
@@ -153,7 +234,6 @@ span {
 }
 .projects,
 .contact {
-  margin-top: 2rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -163,8 +243,15 @@ span {
   border-radius: 15px;
   padding: 2rem;
 }
+.projects-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5rem;
+}
 .contact-icon {
-  color: #fff;
+  color: #f5f1fa !important;
   font-size: 2rem;
   top: 50%;
   left: 50%;
@@ -181,12 +268,17 @@ span {
 }
 .project-button {
   width: 250px;
-  height: 75px;
+  height: 55px;
   border-radius: 35px;
   background-color: rgba(255, 255, 255, 0.2);
   position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-decoration: none;
   overflow: hidden;
-  border: 2px solid #fff;
+  border: 2px solid #f5f1fa;
   box-shadow: 0px 0px 20px #000000;
 }
 .project-details-button {
@@ -196,7 +288,7 @@ span {
   background-color: rgba(255, 255, 255, 0.2);
   position: relative;
   overflow: hidden;
-  border: 2px solid #fff;
+  border: 2px solid #f5f1fa;
   box-shadow: 0px 0px 20px #000000;
 }
 .detail-container {
@@ -208,21 +300,18 @@ span {
   margin: 2rem 0rem;
   background-color: rgba(0, 0, 0, 0.5);
   border-radius: 15px;
+  max-width: 600px;
 }
+
 .project-title {
   padding: 0.5rem;
-  position: absolute;
-  width: 100%;
-  top: 50%;
   text-align: center;
-  left: 50%;
   font-size: 1.3rem !important;
-  transform: translate(-50%, -50%);
   z-index: 1;
-  transition: transform 0.2s ease;
-  transform-origin: center;
+
   overflow-wrap: break-word;
 }
+
 .stack-container {
   display: flex;
   flex-direction: column;
@@ -231,9 +320,7 @@ span {
   background-color: rgba(0, 0, 0, 0.5);
   border-radius: 15px;
 }
-.project-title:hover {
-  transform: translate(-50%, -50%) scale(1.05);
-}
+
 .project-logo {
   top: 50%;
   left: 50%;
@@ -267,30 +354,26 @@ span {
 }
 .detail-paragraph {
   font-family: "Lexend Zetta", sans-serif;
-  color: #fff;
+  color: #f5f1fa;
   font-size: 0.8rem;
   text-align: start;
   font-weight: 500;
   filter: drop-shadow(0px 0px 5px #000);
 }
 .project-detail-button {
-  background-color: rgba(255, 255, 255, 0.5);
-  border-radius: 15px;
-  color: #000;
-  width: 125px;
-  font-size: 1rem;
-  padding-bottom: 0.2rem;
-  padding-top: 0.2rem;
-  padding-left: 1rem;
-  padding-right: 1rem;
+  background-color: #754eb5;
+  border-radius: 10px;
+  color: #f5f1fa;
+  width: 100px;
+  font-size: 0.75rem;
+  padding: 0.75rem 0.5rem;
   font-family: "Special Gothic Expanded One", sans-serif;
   box-shadow: 0px 0px 10px #000000;
-  border: 1px solid #fff;
+  text-decoration: none;
+  text-transform: uppercase;
 }
 .project-detail-button:active {
-  background-color: rgba(0, 0, 0, 0.5);
-  color: #fff;
-  border: 1px solid #fff;
+  filter: brightness(0.8);
 }
 .icon-circle-container {
   width: 60px;
@@ -299,10 +382,11 @@ span {
   padding: 0.5rem;
   background-color: rgba(255, 255, 255, 0.8);
   box-shadow: 0px, 0px, 10px, #000;
+  overflow: hidden;
 }
 .icon-circle-text {
   font-family: "Lexend Zetta", sans-serif;
-  color: #fff;
+  color: #f5f1fa;
   font-size: 0.8rem;
   text-align: start;
   font-weight: 500;
@@ -349,6 +433,27 @@ span {
   border-radius: 15px;
   overflow: hidden;
 }
+.project-flexbox {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+.home-flexbox {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+.project-image {
+  width: 200px;
+  height: auto;
+  object-fit: cover;
+  border-radius: 15px;
+  display: none;
+}
 @media (min-width: 768px) {
   .content {
     padding-top: 2rem;
@@ -362,6 +467,7 @@ span {
   }
   .project-button {
     width: 400px;
+    height: 65px;
   }
 }
 @media (min-width: 992px) {
@@ -370,19 +476,77 @@ span {
   .nav-link:last-child {
     border: none !important;
   }
+  .navbar-nav {
+    gap: 2rem;
+  }
   .detail-container {
-    padding: 2rem 5rem;
+    padding: 1rem 2rem;
   }
   .videos {
     flex-direction: row;
     min-width: 800px;
   }
 }
-@media (min-width: 1200px) {
+@media (min-width: 1024px) {
   .content {
     padding-top: 2rem;
     padding-bottom: 2rem;
-    padding-left: 20rem;
-    padding-right: 20rem;
+    padding-left: 5rem;
+    padding-right: 5rem;
+  }
+  .project-image {
+    display: block;
+  }
+  h1 {
+    font-size: 1.75rem !important;
+  }
+  .project-button {
+    width: 250px;
+    height: 250px;
+  }
+  .project-title {
+    position: relative;
+  }
+  .projects-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .profile-image-container {
+    width: 500px;
+    height: auto;
+  }
+  .home-flexbox p {
+    text-align: left;
+  }
+  .project-flexbox,
+  .home-flexbox {
+    flex-direction: row;
+    gap: 5rem;
+    padding: 4rem 0;
+  }
+  .logo-text {
+    font-size: 2.5rem;
+  }
+  .logo-bottom-text {
+    margin-top: 5px;
+  }
+}
+@media (min-width: 1400px) {
+  .project-button {
+    width: 300px;
+    height: 300px;
+  }
+  .projects-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .content {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    padding-left: 10rem;
+    padding-right: 10rem;
+  }
+  .navbar .container {
+    max-width: 1400px;
   }
 }

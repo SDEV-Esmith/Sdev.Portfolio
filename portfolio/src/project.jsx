@@ -16,12 +16,19 @@ import { useLocation } from "react-router-dom";
 import CreateLogVideo from "./assets/CREATE-LOG.mp4";
 import CreateRigVideo from "./assets/CREATE-RIG.mp4";
 import OtherFeaturesVideo from "./assets/OTHER-FEATURES.mp4";
+import TimewellLogo from "./assets/timewell-icon-only.png";
+import TypescriptLogo from "./assets/TypeScript.png";
+import SalmonDentalLogo from "./assets/dr-salmon-logo.png";
 export default function Project() {
   const { id } = useParams();
   const stacks = {
     javascript: {
       image: JavascriptLogo,
       alt: "Javascript",
+    },
+    typescript: {
+      image: TypescriptLogo,
+      alt: "Typescript",
     },
     mongo: {
       image: MongoLogo,
@@ -49,6 +56,24 @@ export default function Project() {
     },
   };
   const projects = {
+    timewell: {
+      title: "Timewell",
+      src: TimewellLogo,
+      view: "https://www.timewell.us",
+      github: "https://github.com/SDEV-Esmith/Timewell",
+      overview: `Timewell is a general-purpose appointment booking and business management SaaS platform designed to help businesses manage their scheduling and customer appointments in one place. Customers can book appointments through a business's branded website without needing an account, while business owners and staff can manage availability, services, appointments, and daily operations through a centralized dashboard.`,
+      goal: `Create a way to allow businesses to manage their appointments and customers in one place, while also providing a seamless booking experience for customers. The platform needed to be user-friendly, customizable, and scalable to accommodate businesses of all sizes.`,
+      stack: [stacks.react, stacks.node, stacks.typescript],
+    },
+    salmonDental: {
+      title: "Salmon Dental",
+      src: SalmonDentalLogo,
+      view: "https://sdev-esmith.github.io/salmon-dental/",
+      github: "https://github.com/SDEV-Esmith/salmon-dental",
+      overview: `This is a redesign for a local dental office that was in need of a modern, responsive website. The goal was to create a website that would be easy to navigate and provide patients with the information they need to make informed decisions about their dental care.`,
+      goal: `Create a modern, responsive website that would be easy to navigate and provide patients with the information they need to make informed decisions about their dental care. The website needed to be visually appealing, easy to use, and accessible on all devices.`,
+      stack: [stacks.react, stacks.javascript],
+    },
     fishquest: {
       title: "FishQuest",
       goal: `My main goal was to make navigation within the app as easy as
@@ -123,32 +148,38 @@ export default function Project() {
       <div className="page">
         <Navbar />
         <div className="content">
-          <div className="project-container">
-            <h1>{title}</h1>
-            <div className="project-details-button">
-              <img className="project-details-logo" src={src} alt={title} />
+          <div className="project-flexbox">
+            <div className="project-container">
+              <h1>{title}</h1>
+              <div className="project-details-button">
+                <img className="project-details-logo" src={src} alt={title} />
+              </div>
+              <div className="d-flex flex-row gap-5 pt-3">
+                <a
+                  className="project-detail-button"
+                  href={view}
+                  target="_blank"
+                >
+                  View
+                </a>
+                <a
+                  className="project-detail-button"
+                  href={github}
+                  target="_blank"
+                >
+                  Github
+                </a>
+              </div>
             </div>
-            <div className="d-flex flex-row gap-5 pt-3">
-              <a className="project-detail-button" href={view} target="_blank">
-                View
-              </a>
-              <a
-                className="project-detail-button"
-                href={github}
-                target="_blank"
-              >
-                Github
-              </a>
+            <div className="detail-container">
+              <h2>Overview: </h2>
+              <p className="detail-paragraph">{overview}</p>
+              <h2>Goal: </h2>
+              <p className="detail-paragraph">{goal}</p>
             </div>
-          </div>
-          <div className="detail-container">
-            <h5>Overview: </h5>
-            <p className="detail-paragraph">{overview}</p>
-            <h5>Goal: </h5>
-            <p className="detail-paragraph">{goal}</p>
           </div>
           <div className="stack-container">
-            <h5>Tech Stack</h5>
+            <h2>Tech Stack</h2>
             <div className="d-flex flex-row gap-3 justify-content-center">
               {stack?.map((s, index) => (
                 <>

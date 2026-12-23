@@ -22,6 +22,33 @@ import HTMLLogo from "./assets/html.svg";
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import { Envelope, Linkedin } from "react-bootstrap-icons";
+import TimewellLogo from "./assets/timewell-icon-only.png";
+import SalmonDentalLogo from "./assets/dr-salmon-logo.png";
+import CoursebuilderLogo from "./assets/coursebuilder.png";
+
+const projects = {
+  timewell: {
+    title: "Timewell",
+    route: "/project/timewell",
+    img: TimewellLogo,
+  },
+  salmonDental: {
+    title: "Salmon Dental",
+    route: "/project/salmonDental",
+    img: SalmonDentalLogo,
+  },
+  coursebuilder: {
+    title: "Coursebuilder",
+    route: "/project/coursebuilder",
+    img: CoursebuilderLogo,
+  },
+  fishquest: {
+    title: "Fishquest",
+    route: "/project/fishquest",
+    img: FishquestLogo,
+  },
+};
+
 function App() {
   const location = useLocation();
   useEffect(() => {
@@ -63,26 +90,28 @@ function App() {
         <NavbarComponent />
         <div className="content" id="home">
           <div className="d-flex flex-column justify-content-center align-items-center gap-3">
-            <div className="profile-image-container">
-              <img src={ProfilePicture} className="profile-image" />
+            <div className="home-flexbox">
+              <div className="profile-image-container">
+                <img src={ProfilePicture} className="profile-image" />
+              </div>
+              <p>
+                Hello, I’m <span>Eddie Smith</span>, a Full Stack Developer and
+                recent graduate with an Associate degree in{" "}
+                <span>Full Stack Web Development</span>. I’m passionate about
+                creating applications, solving problems, and continuously
+                learning. I’m excited to bring my skills to a team environment
+                while continuing to grow as a developer.{" "}
+              </p>
             </div>
-            <p>
-              Hello, I’m <span>Eddie Smith</span>, a Full Stack Developer and
-              recent graduate with an Associate degree in{" "}
-              <span>Full Stack Web Development</span>. I’m passionate about
-              creating applications, solving problems, and continuously
-              learning. I’m excited to bring my skills to a team environment
-              while continuing to grow as a developer.{" "}
-            </p>
           </div>
+          <h1 className="mt-5">About Me</h1>
           <div className="about-section" id="about">
-            <h1>About Me</h1>
             <div className="d-flex align-items-start flex-column pt-2 gap-1">
-              <h5>Degree: </h5>
+              <h2>Degree: </h2>
               <p className="about-paragraph">
                 Associates in Full Stack Web Development
               </p>
-              <h5>Goals: </h5>
+              <h2>Goals: </h2>
               <p className="about-paragraph">
                 As I progress in my career, I would like to continue my
                 education and earn my bachelor’s degree in Software Development.
@@ -91,7 +120,7 @@ function App() {
                 within a company. In the future, I would also like to teach
                 coding classes for young developers.{" "}
               </p>
-              <h5>Experience: </h5>
+              <h2>Experience: </h2>
               <p className="about-paragraph">
                 {" "}
                 Most of my experience has come from personal and school
@@ -107,25 +136,23 @@ function App() {
               <BouncingImages />
             </div>
           </div>
+          <h1 className="mt-5">Projects</h1>
           <div className="projects" id="projects">
-            <h1>Projects</h1>
-            <Link className="project-button" to="/project/fishquest">
-              <h4 className="project-title">FishQuest</h4>
-              <div className="black-overlay"></div>
-            </Link>
-            <Link className="project-button" to="/project/sunrise">
-              {" "}
-              <h4 className="project-title">Sunrise Kitchen</h4>
-              <div className="black-overlay"></div>
-            </Link>
-            <Link className="project-button" to="/project/coursebuilder">
-              {" "}
-              <h4 className="project-title">Coursebuilder.io</h4>
-              <div className="black-overlay"></div>
-            </Link>
+            <div className="projects-container">
+              {Object.values(projects).map((project) => (
+                <Link
+                  className="project-button"
+                  to={project.route}
+                  key={project.title}
+                >
+                  <img src={project.img} className="project-image" />
+                  <h4 className="project-title">{project.title}</h4>
+                </Link>
+              ))}
+            </div>
           </div>
+          <h1 className="mt-5">Contact</h1>
           <div className="contact" id="contact">
-            <h1>Contact</h1>
             <div className="d-flex align-items-start flex-column gap-3">
               <a
                 className="contact-link"

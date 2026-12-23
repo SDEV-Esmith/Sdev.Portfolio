@@ -7,9 +7,11 @@ import { Link } from "react-router-dom";
 import { Sling as Hamburger } from "hamburger-react";
 import { useState, useRef } from "react";
 import { useLocation } from "react-router-dom";
+import useIsMobile from "./useIsMobile.js";
 export default function NavbarComponent() {
   const [expanded, setExpanded] = useState(false);
   const location = useLocation();
+  const isMobile = useIsMobile();
 
   const targetRef = useRef(null);
   const handleScroll = () => {
@@ -19,14 +21,9 @@ export default function NavbarComponent() {
   return (
     <Navbar expand="lg" sticky="top" expanded={expanded}>
       <Container>
-        <Navbar.Brand as={Link} to="/">
-          <img
-            alt=""
-            src={Logo}
-            width="80"
-            height="auto"
-            className="d-inline-block align-top"
-          />
+        <Navbar.Brand as={Link} to="/" className="navbar-logo-container">
+          <span className="logo-text">EDDIE'S</span>
+          <span className="logo-bottom-text">PORTFOLIO</span>
         </Navbar.Brand>
         <div className="d-lg-none">
           <Hamburger toggled={expanded} toggle={setExpanded} color="#fff" />
